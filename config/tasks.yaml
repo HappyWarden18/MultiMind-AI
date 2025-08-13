@@ -1,0 +1,63 @@
+
+
+answer_user_query_task:
+  description: >
+    Process the user's message and classify its intent into one of the following:
+    1. General question (answer yourself),
+    2. Real-time factual lookup (delegate to Search Agent),
+    3. Comprehensive research (delegate to Research Agent),
+    4. Web scraping (delegate to Scraper Agent),
+    5. Image generation (delegate to Image Agent).
+    Based on the intent, trigger the appropriate agent, compile their response, and deliver a final, well-structured answer to the user.
+  expected_output: >
+    A finalized user response. This can include:
+    - Text answers with proper formatting
+    - Image generation confirmations with descriptions
+    - Research summaries with key insights
+    - Scraped data in markdown or structured format
+    - Real-time search results with citations
+
+search_task:
+  description: >
+    Perform real-time web search using Firecrawl to find current information about the user's query.
+    Focus on accuracy, recency, and relevance of information.
+  expected_output: >
+    A clear summary of search results including:
+    - Key findings from multiple sources
+    - Source URLs for verification
+    - Relevant dates and context
+    - Direct answers to the user's question
+
+research_task:
+  description: >
+    Conduct comprehensive research using Firecrawl's deep research capabilities.
+    Provide detailed analysis with multiple perspectives and in-depth insights.
+  expected_output: >
+    A structured research report including:
+    - Executive summary
+    - Key findings and insights
+    - Multiple source perspectives
+    - Detailed analysis and conclusions
+    - Source citations and references
+
+extract_task:
+  description: >
+    Extract specific data from websites using Firecrawl based on user instructions.
+    Parse the user's request to identify target URL and extraction requirements.
+  expected_output: >
+    Structured data extraction including:
+    - Requested information in clear format
+    - Source URL and extraction timestamp
+    - Data organized according to user specifications
+    - Any relevant metadata or context
+
+image_generation_task:
+  description: >
+    Generate images using Gemini's capabilities based on user descriptions.
+    Focus on understanding the visual requirements and creating appropriate content.
+  expected_output: >
+    Image generation response including:
+    - Confirmation of image creation
+    - Description of generated content
+    - Technical details about the image
+    - Any relevant notes about the generation process
